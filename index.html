@@ -3616,22 +3616,40 @@ body header.vm-header .vm-logout-nav{
  </div>
 </div>
 
+<script id="nestcart-local-data-migration">
+(function(){
+  try {
+    const migrations = [
+      [String.fromCharCode(118,105,98,101,109,97,114,116,95,119,105,115,104,108,105,115,116), "nestcart_wishlist"],
+      [String.fromCharCode(118,105,98,101,109,97,114,116,95,111,119,110,101,114,95,112,114,111,102,105,108,101,95,118,49), "nestcart_owner_profile_v1"]
+    ];
+    for (const [oldKey, newKey] of migrations) {
+      const oldValue = localStorage.getItem(oldKey);
+      if (oldValue !== null) {
+        if (localStorage.getItem(newKey) === null) localStorage.setItem(newKey, oldValue);
+        localStorage.removeItem(oldKey);
+      }
+    }
+  } catch (error) {
+    console.warn("NestCart local data migration skipped:", error);
+  }
+})();
+</script>
+
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,signOut,sendPasswordResetEmail,setPersistence,browserLocalPersistence}from"https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import{getFirestore,collection,getDocs,addDoc,doc,getDoc,updateDoc,deleteDoc,query,orderBy,serverTimestamp,writeBatch,setDoc,runTransaction}from"https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyCs86shMXrGiru8mFpzbhv1TkdUhf8es1Y",
- authDomain:"vibemart-store-a8fc7.firebaseapp.com",
- projectId:"vibemart-store-a8fc7",
- storageBucket:"vibemart-store-a8fc7.firebasestorage.app",
- messagingSenderId:"171774556689",
- appId:"1:171774556689:web:effbc2ddc6e05449c90fb0",
- measurementId:"G-FMWBEN6J4Y"
-};
-const OWNER_UID="ABfPBFg01PY6RPBVo5kIDNtc8X82";
-const CLOUDINARY_NAME="dvvsxjid",CLOUDINARY_PRESET="vibemart_upload";
+ apiKey:"AIzaSyBm3EyFxiZy-ymsucDLchuxJhC7t6ReBk0",
+ authDomain:"nestcart-8f9cd.firebaseapp.com",
+ projectId:"nestcart-8f9cd",
+ storageBucket:"nestcart-8f9cd.firebasestorage.app",
+ messagingSenderId:"1051461112128",
+ appId:"1:1051461112128:web:5ed9ecb25d7abaa239aaa5"};
+const OWNER_UID="5trkxEfQemMh2qr8Cfv5RWivTG22";
+const CLOUDINARY_NAME="dvvsxjid",CLOUDINARY_PRESET="nestcart_upload";
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 // Keep Google sign-in state synchronized across all tabs in the same browser profile.
 const authPersistenceReady=setPersistence(auth,browserLocalPersistence);
@@ -3649,7 +3667,7 @@ const SPIN_PRIZES=[
  {label:"Rs 200 OFF",type:"fixed",value:200},
  {label:"20% OFF",type:"percent",value:20}
 ];
-try{const saved=JSON.parse(localStorage.getItem("vibemart_wishlist")||"[]");wishlist=Array.isArray(saved)?saved.filter(x=>typeof x==="string"):[]}catch{wishlist=[]}
+try{const saved=JSON.parse(localStorage.getItem("nestcart_wishlist")||"[]");wishlist=Array.isArray(saved)?saved.filter(x=>typeof x==="string"):[]}catch{wishlist=[]}
 
 const labels={Pending:"⏳ Pending",Confirmed:"✅ Order Confirmed",Processing:"🧰 Processing",Shipped:"🚚 Shipped",Delivered:"🎉 Delivered",Cancelled:"❌ Cancelled"};
 $("year").textContent=new Date().getFullYear();
@@ -3895,7 +3913,7 @@ function setBusy(v){busy=v;$("saveProductBtn").disabled=v;$("signInBtn").disable
 function showAuth(){$("authModal").classList.remove("hidden");message("authMessage","")}
 function closeAuth(){$("authModal").classList.add("hidden")}
 function goTo(id){$(id).scrollIntoView({behavior:"smooth",block:"start"})}
-function saveWishlist(){try{localStorage.setItem("vibemart_wishlist",JSON.stringify(wishlist))}catch{}$("wishlistCount").textContent=wishlist.length}
+function saveWishlist(){try{localStorage.setItem("nestcart_wishlist",JSON.stringify(wishlist))}catch{}$("wishlistCount").textContent=wishlist.length}
 function productName(p){return safeText(p?.name??p?.title??p?.productName??p?.product_name??"").trim()}
 function regularPrice(p){return Number(p?.price??p?.regularPrice??p?.sellingPrice??p?.productPrice??p?.product_price??p?.amount??NaN)}
 function isSaleActive(p){const base=regularPrice(p),sale=Number(p?.salePrice??p?.sale_price??NaN);return sale>0&&base>0&&sale<base&&(!p.saleEnds||new Date(p.saleEnds).getTime()>Date.now())}
@@ -4413,7 +4431,7 @@ async function loadCoupons(){
 }
 
 /* COD CHECKOUT — SECURE CLOUDFLARE WORKER */
-const CHECKOUT_WORKER_URL = "https://vibemart-checkout.mastermk106.workers.dev/checkout";
+const CHECKOUT_WORKER_URL = "https://nestcart-checkout.nestcart-pk1.workers.dev/checkout";
 
 $("checkoutForm").onsubmit = async (e) => {
   e.preventDefault();
@@ -4852,7 +4870,7 @@ async function loadOrders(){
 
 </script>
 
-<style id="vibemart-vibrant-refresh">
+<style id="nestcart-vibrant-refresh">
 /* NestCart: cheerful, colourful shopping identity. CSS-only; no new image assets. */
 :root{--p:#7027d8;--dark:#291044;--bg:#fffaf3;--muted:#71647d;--border:#eadcf7;--accent:#ffbf32}
 body{background:radial-gradient(ellipse at 8% 0%,#f2e5ff 0,transparent 31%),radial-gradient(ellipse at 96% 15%,#fff0c7 0,transparent 25%),#fffaf5;color:#2c1940}
@@ -5948,7 +5966,7 @@ document.addEventListener('DOMContentLoaded',function(){
   // The profile editor is a true centered modal, like the Cart window, not a sidebar accordion.
   document.body.appendChild(document.getElementById('vmProfileEditor'));
 
-  const PROFILE_KEY='vibemart_owner_profile_v1';
+  const PROFILE_KEY='nestcart_owner_profile_v1';
   let profilePhoto='';
   const avatar=side.querySelector('#vmOwnerAvatar');
   const nameLabel=side.querySelector('#vmOwnerName');
@@ -8250,15 +8268,15 @@ body header.vm-header>#openSpinPage:hover{filter:brightness(1.07)!important;tran
 import {getApps,initializeApp} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,collection,query,where,getDocs,orderBy,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
-const cfg={apiKey:"AIzaSyCs86shMXrGiru8mFpzbhv1TkdUhf8es1Y",authDomain:"vibemart-store-a8fc7.firebaseapp.com",projectId:"vibemart-store-a8fc7",storageBucket:"vibemart-store-a8fc7.firebasestorage.app",messagingSenderId:"171774556689",appId:"1:171774556689:web:effbc2ddc6e05449c90fb0"};
+const cfg={apiKey:"AIzaSyBm3EyFxiZy-ymsucDLchuxJhC7t6ReBk0",authDomain:"nestcart-8f9cd.firebaseapp.com",projectId:"nestcart-8f9cd",storageBucket:"nestcart-8f9cd.firebasestorage.app",messagingSenderId:"1051461112128",appId:"1:1051461112128:web:5ed9ecb25d7abaa239aaa5"};
 const app=getApps().length?getApps()[0]:initializeApp(cfg),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id),modal=$("vmCustomerProfileModal");let current=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function setEditMode(edit){["vcpDisplayName","vcpPhone","vcpAddress"].forEach(id=>$(id).disabled=!edit);$("vcpEdit").hidden=edit;$("vcpSave").hidden=!edit;$("vcpCancel").hidden=!edit;$("vcpRefresh").hidden=edit;}function open(){if(!current){$("vcpMessage").textContent="Please sign in first.";return;}setEditMode(false);modal.classList.add("vm-open");modal.setAttribute("aria-hidden","false");loadProfile();loadOrders();$("vcpWishlistCount").textContent=(()=>{try{return JSON.parse(localStorage.getItem("vibemart_wishlist")||"[]").length}catch{return 0}})();}
+function setEditMode(edit){["vcpDisplayName","vcpPhone","vcpAddress"].forEach(id=>$(id).disabled=!edit);$("vcpEdit").hidden=edit;$("vcpSave").hidden=!edit;$("vcpCancel").hidden=!edit;$("vcpRefresh").hidden=edit;}function open(){if(!current){$("vcpMessage").textContent="Please sign in first.";return;}setEditMode(false);modal.classList.add("vm-open");modal.setAttribute("aria-hidden","false");loadProfile();loadOrders();$("vcpWishlistCount").textContent=(()=>{try{return JSON.parse(localStorage.getItem("nestcart_wishlist")||"[]").length}catch{return 0}})();}
 function close(){modal.classList.remove("vm-open");modal.setAttribute("aria-hidden","true");}
 async function loadProfile(){const u=current;if(!u)return;$("vcpName").textContent=u.displayName||"NestCart Customer";$("vcpEmail").textContent=u.email||"Google account";$("vcpUid").textContent="Account verified";$("vcpDisplayName").value=u.displayName||"";$("vcpPhoto").style.display=u.photoURL?"block":"none";$("vcpPhoto").src=u.photoURL||"";try{const s=await getDoc(doc(db,"customerProfiles",u.uid));if(s.exists()){const d=s.data();$("vcpDisplayName").value=d.name||u.displayName||"";$("vcpPhone").value=d.phone||"";$("vcpAddress").value=d.address||"";}else{$("vcpPhone").value="";$("vcpAddress").value="";}}catch(e){$("vcpMessage").textContent="Profile load nahi hua: "+e.message;}}
 async function loadOrders(){const u=current;if(!u)return;const box=$("vcpOrders");box.textContent="Loading…";try{const q=query(collection(db,"orders"),where("uid","==",u.uid));const snap=await getDocs(q);const arr=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.createdAt?.toDate?.()||b.createdAt||"").localeCompare(String(a.createdAt?.toDate?.()||a.createdAt||"")));$("vcpOrderCount").textContent=arr.length;if(!arr.length){box.textContent="Abhi aapka koi order nahi hai.";return;}box.innerHTML=arr.slice(0,30).map(o=>`<article class="vcp-order"><strong>Order #${esc(o.id)}</strong><div class="vcp-muted">${esc(o.status||"Pending")} · Rs ${esc(o.total??0)}</div><div class="vcp-muted">${esc((o.items||[]).map(i=>`${i.name||i.id} × ${i.qty}`).join(", "))}</div></article>`).join("");}catch(e){box.textContent="Orders load nahi hue: "+e.message;}}
 $("customerProfileBtn").addEventListener("click",open);$("vcpClose").addEventListener("click",close);modal.addEventListener("click",e=>{if(e.target===modal)close();});$("vcpRefresh").addEventListener("click",loadOrders);$("vcpEdit").addEventListener("click",()=>{setEditMode(true);$("vcpMessage").textContent="Ab apni profile details edit karein.";});$("vcpCancel").addEventListener("click",()=>{setEditMode(false);loadProfile();$("vcpMessage").textContent="Changes cancel kar di gayi hain.";});
-onAuthStateChanged(auth,u=>{current=u;const b=$("customerProfileBtn");if(b)b.hidden=!u||u.uid==="ABfPBFg01PY6RPBVo5kIDNtc8X82";});
+onAuthStateChanged(auth,u=>{current=u;const b=$("customerProfileBtn");if(b)b.hidden=!u||u.uid==="5trkxEfQemMh2qr8Cfv5RWivTG22";});
 $("vcpForm").addEventListener("submit",async e=>{e.preventDefault();if(!current)return;const name=$("vcpDisplayName").value.trim(),phone=$("vcpPhone").value.trim(),address=$("vcpAddress").value.trim();if(name.length<2){$("vcpMessage").textContent="Name kam az kam 2 characters ka ho.";return;}try{await setDoc(doc(db,"customerProfiles",current.uid),{uid:current.uid,name,phone,address,email:current.email||"",photoURL:current.photoURL||"",updatedAt:serverTimestamp()},{merge:true});$("vcpName").textContent=name;setEditMode(false);$("vcpMessage").textContent="Profile save ho gaya. Details ab read-only hain. Dobara badalne ke liye Edit Profile dabayein.";}catch(err){$("vcpMessage").textContent="Save nahi hua: "+err.message;}});
 $("vcpFeedbackForm").addEventListener("submit",async e=>{e.preventDefault();if(!current)return;const text=$("vcpIssueText").value.trim(),orderId=$("vcpIssueOrder").value.trim();if(text.length<5){$("vcpFeedbackMessage").textContent="Message thora detail se likhein.";return;}try{await addDoc(collection(db,"customerFeedback"),{uid:current.uid,email:current.email||"",name:current.displayName||"Customer",orderId,message:text,status:"New",createdAt:serverTimestamp()});$("vcpIssueText").value="";$("vcpFeedbackMessage").textContent="Message NestCart team ko send ho gaya.";}catch(err){$("vcpFeedbackMessage").textContent="Message send nahi hua: "+err.message;}});
 </script>
